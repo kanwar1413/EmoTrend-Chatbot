@@ -4,7 +4,7 @@
 
 ### Research, Setup, and Initial Data Collection
 
-- [ ] Finalize project scope and objectives (Decide on the final features and project deliverables).
+- [x] Finalize project scope and objectives (Decide on the final features and project deliverables).
 - [ ] Research sentiment analysis models (TensorFlow, Keras) and chatbot frameworks (LangChain).
 - [ ] Set up GitHub repository for version control and team collaboration.
 - [ ] Install development tools: Django, Streamlit, LangChain, TensorFlow.
