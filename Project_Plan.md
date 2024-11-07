@@ -1,12 +1,12 @@
 # Project Plan
 
-## Week 1 (Nov 1 - Nov 6)
+## Week 1 (Nov 1 - Nov 8)
 
 ### Research, Setup, and Initial Data Collection
 
 - [x] Finalize project scope and objectives (Decide on the final features and project deliverables).
-- [ ] Research sentiment analysis models (TensorFlow, Keras) and chatbot frameworks (LangChain).
-- [ ] Set up GitHub repository for version control and team collaboration.
+- [x] Research sentiment analysis models (TensorFlow, Keras) and chatbot frameworks (LangChain).
+- [x] Set up GitHub repository for version control and team collaboration.
 - [ ] Install development tools: Django, Streamlit, LangChain, TensorFlow.
 - [ ] Get Twitter API credentials and explore the data collection process.
 
