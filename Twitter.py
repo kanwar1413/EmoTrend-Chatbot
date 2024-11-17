@@ -6,10 +6,10 @@ import joblib
 from langchain.chat_models import ChatOpenAI
 from langchain.chains import ConversationChain
 
-# Set OpenAI API key (Replace 'your-api-key' with the actual key when you have one)
+# Will use OpenAi grop key
 openai_api_key = os.getenv("OPENAI_API_KEY", "your-api-key")
 
-# Initialize LangChain for OpenAI
+# Initialize LangChain
 llm = ChatOpenAI(model="gpt-3.5-turbo", openai_api_key=openai_api_key)
 conversation = ConversationChain(llm=llm)
 
@@ -54,7 +54,7 @@ if st.session_state.get("chat_open", False):
     # User input for tweet sentiment analysis
     user_message = st.text_input("Enter tweet text:")
     if user_message:
-        # Use your model for sentiment analysis
+        # Using model for sentiment analysis
         user_message_vectorized = vectorizer.transform([user_message])
         sentiment = model.predict(user_message_vectorized)[0]
 
