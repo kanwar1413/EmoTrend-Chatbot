@@ -2,66 +2,114 @@ import streamlit as st
 import os
 import pickle
 import joblib
+from dotenv import load_dotenv
+import google.generativeai as genai
 
-from langchain.chat_models import ChatOpenAI
-from langchain.chains import ConversationChain
+st.set_page_config(page_title="Sentiment Analysis and Q&A Bot")
 
-# Will use OpenAi grop key
-openai_api_key = os.getenv("OPENAI_API_KEY", "your-api-key")
-
-# Initialize LangChain
-llm = ChatOpenAI(model="gpt-3.5-turbo", openai_api_key=openai_api_key)
-conversation = ConversationChain(llm=llm)
+# Load the environment variables
+load_dotenv()
 
 
+# Load the trained sentiment analysis model and vectorizer
 @st.cache_resource
 def load_model():
     modelfilename = 'trained_model.sav'
     vectorizerfilename = 'tfidf_vectorizer.pkl'
 
-    # Test model
+    # Load the sentiment analysis model
     with open(modelfilename, 'rb') as model_file:
         model = pickle.load(model_file)
     print("Model loaded successfully.")
 
-    # Test vectorizer
+    # Load the vectorizer
     with open(vectorizerfilename, 'rb') as vectorizer_file:
         vectorizer = joblib.load(vectorizer_file)
     print("Vectorizer loaded successfully.")
 
     return model, vectorizer
 
-import pickle
-
 
 model, vectorizer = load_model()
 
-# Chat UI
-st.title("Twitter Sentiment Analysis Bot")
-st.write("Analyze the sentiment of tweets with a friendly chatbot.")
+# Configure Google Gemini API
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
-# Create a floating chat icon
-if st.button("🤖 Chat with Bot", key="open_chat"):
-    if "chat_open" not in st.session_state:
-        st.session_state.chat_open = False
-    st.session_state.chat_open = not st.session_state.chat_open
+# Initialize Gemini chat
+gemini_model = genai.GenerativeModel("gemini-pro")
+chat = gemini_model.start_chat(history=[])
 
-# Display the chat window if the chat is open
-if st.session_state.get("chat_open", False):
-    st.write("### Twitter Sentiment Chatbot")
-    st.info("Hello! Type in any tweet, and I'll tell you if it's positive or negative.")
+
+# Function to get Gemini response
+def get_gemini_response(question):
+    response = chat.send_message(question, stream=True)
+    return response
+
+
+# Streamlit UI
+
+st.title("Sentiment Analysis and AI Chatbot")
+st.write("Analyze the sentiment of tweets and ask questions to the Gemini AI.")
+
+# Selectbox for navigating between pages (Chat or Chat History)
+page = st.selectbox("Choose a page", ["Chat", "Chat History"])
+
+if 'chat_history' not in st.session_state:
+    st.session_state['chat_history'] = []
+
+# Chat Page
+if page == "Chat":
+    st.write("### Twitter Sentiment Analysis Bot")
+    st.info(
+        "Hello! Type in any tweet, and I'll tell you if it's positive or negative and recommend some hashtags that you can use. Or ask me a question!")
 
     # User input for tweet sentiment analysis
-    user_message = st.text_input("Enter tweet text:")
-    if user_message:
-        # Using model for sentiment analysis
-        user_message_vectorized = vectorizer.transform([user_message])
-        sentiment = model.predict(user_message_vectorized)[0]
+    user_input = st.text_input("Enter tweet text or ask a question:")
 
-        # Map sentiment to positive/negative
-        sentiment_label = "positive" if sentiment == 1 else "negative"
+    if user_input:
+        # Check if the input is a tweet for sentiment analysis
+        if user_input.startswith("Tweet:"):
+            # Perform sentiment analysis on the tweet
+            tweet_message = user_input[6:].strip()  # Remove "Tweet:" prefix
+            tweet_vectorized = vectorizer.transform([tweet_message])
+            sentiment = model.predict(tweet_vectorized)[0]
 
-        # Using LangChain to generate a response
-        response = f"This tweet is {sentiment_label}."
-        st.write(f"**You:** {user_message}")
-        st.write(f"**Bot:** {response}")
+            # Map sentiment to positive/negative
+            sentiment_label = "positive" if sentiment == 1 else "negative"
+
+            # Respond with sentiment analysis
+            sentiment_response = f"This tweet is {sentiment_label}."
+            st.subheader("Response :")
+            st.write(f"**You:** {tweet_message}")
+            st.write(f"**Bot:** {sentiment_response}")
+            st.session_state['chat_history'].append(("You", user_input))
+            st.session_state['chat_history'].append(("Bot", sentiment_response))
+        else:
+            # Process general questions with Gemini AI
+            response = get_gemini_response(user_input)
+
+            # Add user input and response to chat history
+            st.session_state['chat_history'].append(("You", user_input))
+
+            st.subheader("Response :")
+            for chunk in response:
+                st.write(chunk.text)
+                st.session_state['chat_history'].append(("Bot", chunk.text))
+
+
+
+# Chat History Page
+elif page == "Chat History":
+    st.subheader("Chat History: ")
+
+    if len(st.session_state['chat_history']) == 0:
+        st.write("No chat history yet.")
+    else:
+        for role, text in st.session_state['chat_history']:
+            st.write(f"{role}: {text}")
+
+    # Button to clear history
+    if st.button("🗑️ Clear Chat History"):
+        del st.session_state['chat_history']
+        st.write("Chat history has been cleared.")
+        st.rerun()  # Reload to update the UI after clearing history
