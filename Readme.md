@@ -1,4 +1,4 @@
-# **Project topic:  EmoTrend: Twitter Sentiment Monitor with Chatbot**
+# ** EmoTrend: Twitter Sentiment Monitor with Chatbot**
 
 ## Overview 
 This project aims to create a chatbot that uses Twitter sentiment analysis to deliver insights that improve digital marketing strategy. By monitoring and analyzing real-time sentiment patterns, the chatbot provides actionable information, assisting marketers in identifying favorable audience sentiment, popular hashtags, and hot subjects. This enables marketers to sell items more successfully and engage audiences in a targeted, data-driven manner.
