@@ -5,17 +5,17 @@ This project aims to create a chatbot that uses Twitter sentiment analysis to de
 
 
 ## Features 
-    - **Identifying High-Engagement Topics**: AI-powered sentiment analysis identifies positive and popular hashtags, allowing marketers to capitalize on relevant conversations and improve campaigns.
-    - **Audience Sentiment Tracking**: AI provides real-time assessment of consumer reactions, allowing marketers to tailor communications to live feedback, enhancing relevance and customer happiness.
-    - **Personalized Engagement**: The chatbot may respond to sentiment patterns, promote items, answer common inquiries, and direct users to particular content. This improves interaction quality and client retention.
-    - **Brand Positioning Insights:** By monitoring rivals' hashtags and sentiment, AI assists companies in understanding and refining their market positioning strategy.
+1. **Identifying High-Engagement Topics**: AI-powered sentiment analysis identifies positive and popular hashtags, allowing marketers to capitalize on relevant conversations and improve campaigns.
+2. **Audience Sentiment Tracking**: AI provides real-time assessment of consumer reactions, allowing marketers to tailor communications to live feedback, enhancing relevance and customer happiness.
+3. **Personalized Engagement**: The chatbot may respond to sentiment patterns, promote items, answer common inquiries, and direct users to particular content. This improves interaction quality and client retention.
+4. **Brand Positioning Insights:** By monitoring rivals' hashtags and sentiment, AI assists companies in understanding and refining their market positioning strategy.
 
 ## Technologies Used 
-    - **LangChain:** Manages chatbot discussions, allowing replies that are consistent with sentiment trends and marketing objectives.
-    - **TensorFlow/Keras:** Used to create unique sentiment models that provide personalized insights into how customers react to items and campaigns.
-    - **Microsoft Azure or Hugging Face:** Provides access to pre-trained models for quick sentiment analysis deployment. Azure may also help with multilingual analysis for global advertising.
-    - **Matplotlib/Plotly:** A tool for displaying crucial indicators like as sentiment trends and hashtag performance, allowing marketers to track campaign success and consumer engagement.
-    - **NLP Libraries (spaCy, NLTK, VADER):** Offers keyword extraction and hashtag analysis, allowing marketers to track the effectiveness of certain campaigns or items.
+1. **LangChain:** Manages chatbot discussions, allowing replies that are consistent with sentiment trends and marketing objectives.
+2. **TensorFlow/Keras:** Used to create unique sentiment models that provide personalized insights into how customers react to items and campaigns.
+3. **Microsoft Azure or Hugging Face:** Provides access to pre-trained models for quick sentiment analysis deployment. Azure may also help with multilingual analysis for global advertising.
+4. **Matplotlib/Plotly:** A tool for displaying crucial indicators like as sentiment trends and hashtag performance, allowing marketers to track campaign success and consumer engagement.
+5. **NLP Libraries (spaCy, NLTK, VADER):** Offers keyword extraction and hashtag analysis, allowing marketers to track the effectiveness of certain campaigns or items.
 
 
 ## Workflow  
